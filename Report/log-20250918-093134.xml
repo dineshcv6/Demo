@@ -1,0 +1,3133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.12.2 on linux)" generated="2025-09-18T09:31:34.849105" rpa="false" schemaversion="5">
+<suite id="s1" name="SONY XPERIA" source="/home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/TestSuite/SONY_XPERIA.robot">
+<kw name="Suite level setup" type="SETUP">
+<kw name="Set Library Search Order" owner="BuiltIn">
+<arg>Selenium2Library</arg>
+<arg>AppiumLibrary</arg>
+<doc>Sets the resolution order to use when a name matches multiple keywords.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.195350" elapsed="0.000270"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:31:35.196215" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:31:35.195870" elapsed="0.000403"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${exdict}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.196462" elapsed="0.000716"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:31:35.197683" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.197402" elapsed="0.000363"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="Status" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:31:35.398188" level="INFO">JS, {'result': 'Pending'}
+http://43.205.56.231:5000/update_data_dashboard?key={"trigger_id": "644918", "agent_id": "agentXPERIA"}&amp;attribute={"result": "Pending"}
+JS, {'status': 'In Progress'}
+http://43.205.56.231:5000/update_data_dashboard?key={"trigger_id": "644918", "agent_id": "agentXPERIA"}&amp;attribute={"status": "In Progress"}</msg>
+<arg>${trigger_id}</arg>
+<arg>${agent_id}</arg>
+<arg>In Progress</arg>
+<arg>Pending</arg>
+<status status="PASS" start="2025-09-18T09:31:35.198164" elapsed="0.200176"/>
+</kw>
+<arg>TeardownStatusTC.Status</arg>
+<arg>${trigger_id}</arg>
+<arg>${agent_id}</arg>
+<arg>In Progress</arg>
+<arg>Pending</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.197960" elapsed="0.200485"/>
+</kw>
+<kw name="CLEAR LOGCAT" owner="KEYWORDS">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLearing LogCat</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.399194" elapsed="0.000198"/>
+</kw>
+<kw name="Log Cat Clear" owner="Log_collect">
+<arg>${serial}</arg>
+<status status="PASS" start="2025-09-18T09:31:35.399540" elapsed="0.000610"/>
+</kw>
+<arg>${serial}</arg>
+<status status="PASS" start="2025-09-18T09:31:35.398714" elapsed="0.001582"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:35.194092" elapsed="0.206311"/>
+</kw>
+<test id="s1-t1" name="Verify_wifi_network_change_on_SonyXperia_settings" line="65">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:31:35.402855" level="INFO">${start_time} = 2025-09-18 09:31:35</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.402453" elapsed="0.000461"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:31:35.403464" level="INFO">${start_time} = 2025-09-18 09:31:35</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:31:35.403140" elapsed="0.000394"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:35.401846" elapsed="0.001798"/>
+</kw>
+<kw name="Launch Settings Application In SonyXperia" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>udid=${UDID}</arg>
+<arg>platformVersion=${PLATFORM_VERSION}</arg>
+<arg>appPackage=${APP_PACKAGE}</arg>
+<arg>appActivity=${APP_ACTIVITY}</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>noReset=true</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:31:35.404136" elapsed="4.882699"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:31:43.287391" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:31:40.287046" elapsed="3.000568"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:35.403878" elapsed="7.883919"/>
+</kw>
+<kw name="Navigate To Network And Internet" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:43.542309" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Network and Internet"]</msg>
+<arg>${Sony_Network}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.290109" elapsed="0.252321"/>
+</kw>
+<msg time="2025-09-18T09:31:43.542614" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Sony_Network}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.289520" elapsed="0.253130"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:43.547979" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="Network and Internet"]'.</msg>
+<msg time="2025-09-18T09:31:43.717777" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Network and Internet"]</msg>
+<arg>${Sony_Network}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.543652" elapsed="0.174393"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.718495" elapsed="0.000366"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sony_Network}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.543440" elapsed="0.175563"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sony_Network}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.542902" elapsed="0.177432"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:31:46.721293" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:31:43.720742" elapsed="3.000761"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:46.894165" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Internet"]</msg>
+<arg>${Sony_Internet}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:31:46.722463" elapsed="0.171788"/>
+</kw>
+<msg time="2025-09-18T09:31:46.894369" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Sony_Internet}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:31:46.722029" elapsed="0.172363"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:46.898270" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="Internet"]'.</msg>
+<msg time="2025-09-18T09:31:47.120714" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Internet"]</msg>
+<arg>${Sony_Internet}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:31:46.895032" elapsed="0.225841"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO INTERNET</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:47.121280" elapsed="0.000304"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sony_Internet}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO INTERNET</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:31:46.894899" elapsed="0.226806"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sony_Internet}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO INTERNET</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO INTERNET</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:31:46.894560" elapsed="0.227266"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:31:50.122560" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:31:47.122125" elapsed="3.000697"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:43.288334" elapsed="6.834719"/>
+</kw>
+<kw name="Switch Wifi to Other Network" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:50.255350" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="EvQUAL_Sandbox"]</msg>
+<arg>${EvQUAL_Sandbox}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.125238" elapsed="0.130215"/>
+</kw>
+<msg time="2025-09-18T09:31:50.255571" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${EvQUAL_Sandbox}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.124561" elapsed="0.131033"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:50.259855" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="EvQUAL_Sandbox"]'.</msg>
+<msg time="2025-09-18T09:31:50.420339" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="EvQUAL_Sandbox"]</msg>
+<arg>${EvQUAL_Sandbox}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.256300" elapsed="0.164253"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.421102" elapsed="0.000436"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${EvQUAL_Sandbox}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.256142" elapsed="0.165572"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${EvQUAL_Sandbox}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO NETWORK AND INTERNET</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO NETWORK AND INTERNET</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.255788" elapsed="0.166108"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:31:53.422877" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:31:50.422319" elapsed="3.000852"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:50.123532" elapsed="3.299849"/>
+</kw>
+<kw name="Validate Switched to different network" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:53.648179" level="INFO">xpath criteria: //android.widget.ImageView[@resource-id="com.android.settings:id/settings_button_no_background"]</msg>
+<arg>${Sandbox_internet}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:31:53.424818" elapsed="0.223486"/>
+</kw>
+<msg time="2025-09-18T09:31:53.648476" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Sandbox_internet}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:31:53.424453" elapsed="0.224066"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:31:53.653750" level="INFO">Clicking element '//android.widget.ImageView[@resource-id="com.android.settings:id/settings_button_no_background"]'.</msg>
+<msg time="2025-09-18T09:31:55.191013" level="INFO">xpath criteria: //android.widget.ImageView[@resource-id="com.android.settings:id/settings_button_no_background"]</msg>
+<arg>${Sandbox_internet}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:31:53.649548" elapsed="1.541623"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO EVEQUAL SANDBOX NETWORK</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:31:55.191526" elapsed="0.000293"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sandbox_internet}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO EVEQUAL SANDBOX NETWORK</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:31:53.649312" elapsed="1.542616"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Sandbox_internet}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO EVEQUAL SANDBOX NETWORK</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO EVQUAL SANDBOX NETWORK</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:31:53.648782" elapsed="1.543275"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:00.192909" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:31:55.192465" elapsed="5.000654"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:31:53.423792" elapsed="6.769486"/>
+</kw>
+<kw name="Switch Network to ProjectM Testing" owner="KEYWORDS">
+<kw name="Go Back" owner="AppiumLibrary">
+<doc>Goes one step backward in the browser history.</doc>
+<status status="PASS" start="2025-09-18T09:32:00.194022" elapsed="0.068195"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:03.262749" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:00.262408" elapsed="3.000555"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:03.539623" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="ProjectM_Testing"]</msg>
+<arg>${ProjectM_Testing}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.263773" elapsed="0.275955"/>
+</kw>
+<msg time="2025-09-18T09:32:03.539867" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${ProjectM_Testing}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.263357" elapsed="0.276538"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:03.544878" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="ProjectM_Testing"]'.</msg>
+<msg time="2025-09-18T09:32:03.852004" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="ProjectM_Testing"]</msg>
+<arg>${ProjectM_Testing}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.540706" elapsed="0.311426"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.852404" elapsed="0.000239"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${ProjectM_Testing}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.540525" elapsed="0.312200"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${ProjectM_Testing}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.540112" elapsed="0.312675"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:06.853360" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:03.852994" elapsed="3.000579"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:00.193590" elapsed="6.660167"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:32:06.855515" level="INFO">${end_time} = 2025-09-18 09:32:06</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:32:06.855079" elapsed="0.000508"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:32:06.856388" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:32:06.855889" elapsed="0.000579"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:32:06.857228" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:32:06.856770" elapsed="0.000568"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:32:06.858364" level="FAIL">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:32:06.857947" elapsed="0.000510">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:32:06.857608" elapsed="0.001022">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:32:06.859627" level="FAIL">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:32:06.859269" elapsed="0.000437">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:32:06.858934" elapsed="0.000925">Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:32:06.854327" elapsed="0.005879">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.
+
+2) Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:31:35.400535" elapsed="31.459822">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.
+
+2) Dictionary '${exdict}' has no key 'Verify_wifi_network_change_on_SonyXperia_settings'.</status>
+</test>
+<test id="s1-t2" name="Verify_screen_recording_on_SonyXperia" line="77">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:32:06.868247" level="INFO">${start_time} = 2025-09-18 09:32:06</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:32:06.867826" elapsed="0.000496"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:32:06.869131" level="INFO">${start_time} = 2025-09-18 09:32:06</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:32:06.868641" elapsed="0.000708"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:06.867162" elapsed="0.002343"/>
+</kw>
+<kw name="Drag Notification Panel" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=Android</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>autoLaunch=false</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:32:06.870403" elapsed="5.345930"/>
+</kw>
+<kw name="Swipe Panel" owner="demo">
+<status status="PASS" start="2025-09-18T09:32:12.216573" elapsed="0.000782"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:17.217994" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:12.217580" elapsed="5.000697"/>
+</kw>
+<kw name="Swipe Panel" owner="demo">
+<status status="PASS" start="2025-09-18T09:32:17.218759" elapsed="0.002651"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:06.869850" elapsed="10.351802"/>
+</kw>
+<kw name="Navigate to Screen Record Start in notification bar" owner="KEYWORDS">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:22.223564" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:17.223003" elapsed="5.000783"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2025-09-18T09:32:22.224569" level="INFO">Starting process:
+adb shell input tap 679 1112</msg>
+<msg time="2025-09-18T09:32:22.237469" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-09-18T09:32:22.302252" level="INFO">Process completed.</msg>
+<arg>adb</arg>
+<arg>shell</arg>
+<arg>input</arg>
+<arg>tap</arg>
+<arg>679</arg>
+<arg>1112</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-09-18T09:32:22.224150" elapsed="0.078402"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:17.222181" elapsed="5.080718"/>
+</kw>
+<kw name="Choose Entire screen to record" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:23.540438" level="INFO">xpath criteria: //android.widget.TextView[@text="A single app"]</msg>
+<arg>${single_App}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:32:22.305068" elapsed="1.235499"/>
+</kw>
+<msg time="2025-09-18T09:32:23.540749" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${single_App}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:22.304638" elapsed="1.236151"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:23.546667" level="INFO">Clicking element '//android.widget.TextView[@text="A single app"]'.</msg>
+<msg time="2025-09-18T09:32:23.717516" level="INFO">xpath criteria: //android.widget.TextView[@text="A single app"]</msg>
+<arg>${single_App}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:32:23.541780" elapsed="0.175950"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:23.718010" elapsed="0.000245"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${single_App}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:32:23.541543" elapsed="0.176794"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${single_App}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NETWORK SWITCHED TO PROJECTM_TESTING</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T SWITCHED TO PROJECTM_TESTING</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:23.541048" elapsed="0.177363"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:26.718956" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:23.718604" elapsed="3.000494"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:27.235372" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/text1" and @text="Entire screen"]</msg>
+<arg>${Entire_Screen}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:32:26.719601" elapsed="0.515884"/>
+</kw>
+<msg time="2025-09-18T09:32:27.235659" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Entire_Screen}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:26.719349" elapsed="0.516361"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:27.240851" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/text1" and @text="Entire screen"]'.</msg>
+<msg time="2025-09-18T09:32:27.969813" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/text1" and @text="Entire screen"]</msg>
+<arg>${Entire_Screen}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:32:27.236547" elapsed="0.733460"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>SELECTED ENTIRE SCREEN</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:27.970480" elapsed="0.000384"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Entire_Screen}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>SELECTED ENTIRE SCREEN</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:32:27.236371" elapsed="0.734641"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Entire_Screen}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>SELECTED ENTIRE SCREEN</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T</arg>
+<arg>SELECTED ENTIRE SCREEN</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:27.235950" elapsed="0.735215"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:30.975814" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:27.971531" elapsed="3.004488"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:31.159273" level="INFO">xpath criteria: //android.widget.Switch[@content-desc="Show touches on screen"]</msg>
+<arg>${Show_touchScreen}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:32:30.976763" elapsed="0.182757"/>
+</kw>
+<msg time="2025-09-18T09:32:31.159739" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Show_touchScreen}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:30.976396" elapsed="0.183395"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:31.165220" level="INFO">Clicking element '//android.widget.Switch[@content-desc="Show touches on screen"]'.</msg>
+<msg time="2025-09-18T09:32:31.940307" level="INFO">xpath criteria: //android.widget.Switch[@content-desc="Show touches on screen"]</msg>
+<arg>${Show_touchScreen}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:32:31.161431" elapsed="0.779063"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>ENABLED SHOW TOUCHES ON SCREEN</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:31.940916" elapsed="0.000357"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Show_touchScreen}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENABLED SHOW TOUCHES ON SCREEN</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:32:31.161096" elapsed="0.780328"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Show_touchScreen}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENABLED SHOW TOUCHES ON SCREEN</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T</arg>
+<arg>ENABLED SHOW TOUCHES ON SCREEN</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:31.160395" elapsed="0.781178"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:34.942387" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:31.941940" elapsed="3.000661"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:22.303640" elapsed="12.639140"/>
+</kw>
+<kw name="Start Recording" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:35.085208" level="INFO">xpath criteria: //android.widget.Button[@resource-id="android:id/button1"]</msg>
+<arg>${Start_recording}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:32:34.944277" elapsed="0.141060"/>
+</kw>
+<msg time="2025-09-18T09:32:35.085497" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Start_recording}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:34.943912" elapsed="0.141620"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:35.090540" level="INFO">Clicking element '//android.widget.Button[@resource-id="android:id/button1"]'.</msg>
+<msg time="2025-09-18T09:32:35.280561" level="INFO">xpath criteria: //android.widget.Button[@resource-id="android:id/button1"]</msg>
+<arg>${Start_recording}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:32:35.086418" elapsed="0.194266"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>STARTED RECORDING</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:35.280990" elapsed="0.000257"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Start_recording}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>STARTED RECORDING</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:32:35.086214" elapsed="0.195120"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Start_recording}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>STARTED RECORDING</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T</arg>
+<arg>STARTED RECORDING</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:35.085763" elapsed="0.195644"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:38.281959" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:35.281605" elapsed="3.000552"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2025-09-18T09:32:38.282939" level="INFO">Starting process:
+adb shell input tap 558 2136</msg>
+<msg time="2025-09-18T09:32:38.289005" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-09-18T09:32:38.365438" level="INFO">Process completed.</msg>
+<arg>adb</arg>
+<arg>shell</arg>
+<arg>input</arg>
+<arg>tap</arg>
+<arg>558</arg>
+<arg>2136</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-09-18T09:32:38.282509" elapsed="0.083161"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:41.366732" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:38.366135" elapsed="3.000823"/>
+</kw>
+<kw name="Swipe Panel" owner="demo">
+<status status="PASS" start="2025-09-18T09:32:41.367333" elapsed="0.001035"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:46.370136" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:41.369084" elapsed="5.001342"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:34.943224" elapsed="11.427551"/>
+</kw>
+<kw name="validate Stop recording and view recording" owner="KEYWORDS">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:49.373244" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:46.372683" elapsed="3.000743"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2025-09-18T09:32:49.374126" level="INFO">Starting process:
+adb shell input tap 223 1179</msg>
+<msg time="2025-09-18T09:32:49.379799" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-09-18T09:32:49.440703" level="INFO">Process completed.</msg>
+<arg>adb</arg>
+<arg>shell</arg>
+<arg>input</arg>
+<arg>tap</arg>
+<arg>223</arg>
+<arg>1179</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-09-18T09:32:49.373749" elapsed="0.067268"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:52.442507" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:49.441729" elapsed="3.000968"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2025-09-18T09:32:52.443405" level="INFO">Starting process:
+adb shell input tap 317 1135</msg>
+<msg time="2025-09-18T09:32:52.450042" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-09-18T09:32:52.513168" level="INFO">Process completed.</msg>
+<arg>adb</arg>
+<arg>shell</arg>
+<arg>input</arg>
+<arg>tap</arg>
+<arg>317</arg>
+<arg>1135</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-09-18T09:32:52.443032" elapsed="0.070475"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:55.515396" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:52.514529" elapsed="3.001029"/>
+</kw>
+<kw name="Run Process" owner="Process">
+<msg time="2025-09-18T09:32:55.516115" level="INFO">Starting process:
+adb shell input tap 317 1135</msg>
+<msg time="2025-09-18T09:32:55.525348" level="INFO">Waiting for process to complete.</msg>
+<msg time="2025-09-18T09:32:55.598427" level="INFO">Process completed.</msg>
+<arg>adb</arg>
+<arg>shell</arg>
+<arg>input</arg>
+<arg>tap</arg>
+<arg>317</arg>
+<arg>1135</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2025-09-18T09:32:55.515820" elapsed="0.082949"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:32:58.600876" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:55.599586" elapsed="3.001474"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:58.908806" level="INFO">Current page contains element '//android.view.View[@content-desc="Edit"]'.</msg>
+<msg time="2025-09-18T09:32:58.908936" level="INFO">xpath criteria: //android.view.View[@content-desc="Edit"]</msg>
+<arg>${Recording_edit}</arg>
+<arg>timeout=40s</arg>
+<doc>Verifies that current page contains `locator` element.</doc>
+<status status="PASS" start="2025-09-18T09:32:58.601690" elapsed="0.307318"/>
+</kw>
+<msg time="2025-09-18T09:32:58.909159" level="INFO">${status1} = True</msg>
+<var>${status1}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${Recording_edit}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:58.601402" elapsed="0.307792"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:32:59.496231" level="INFO">Current page contains element '//android.view.View[@content-desc="Share"]'.</msg>
+<msg time="2025-09-18T09:32:59.496442" level="INFO">xpath criteria: //android.view.View[@content-desc="Share"]</msg>
+<arg>${Recording_share}</arg>
+<arg>timeout=40s</arg>
+<doc>Verifies that current page contains `locator` element.</doc>
+<status status="PASS" start="2025-09-18T09:32:58.909710" elapsed="0.586861"/>
+</kw>
+<msg time="2025-09-18T09:32:59.496853" level="INFO">${status2} = True</msg>
+<var>${status2}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${Recording_share}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:32:58.909438" elapsed="0.587481"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>VALIDATE SCREEN RECORDED PLAYING SUCCESSFULLY</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:32:59.498387" elapsed="0.000885"/>
+</kw>
+<arg>${status1} and ${status2}</arg>
+<arg>Log To Console</arg>
+<arg>VALIDATE SCREEN RECORDED PLAYING SUCCESSFULLY</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>SCREEN RECORDING IS NOT PLAYING</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:32:59.497633" elapsed="0.001732"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:02.499877" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:32:59.499557" elapsed="3.000524"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:32:46.371565" elapsed="16.128708"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:33:02.501614" level="INFO">${end_time} = 2025-09-18 09:33:02</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:33:02.501333" elapsed="0.000325"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:02.502125" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:33:02.501837" elapsed="0.000330"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:33:02.502616" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:33:02.502348" elapsed="0.000333"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:02.503316" level="FAIL">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:33:02.503056" elapsed="0.000314">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:33:02.502846" elapsed="0.000626">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:02.504177" level="FAIL">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:33:02.503881" elapsed="0.000366">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:33:02.503655" elapsed="0.000733">Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:33:02.500809" elapsed="0.003896">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:32:06.865962" elapsed="55.638863">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Verify_screen_recording_on_SonyXperia'.</status>
+</test>
+<test id="s1-t3" name="Validate_youtube_theme_change_to_darktheme_in_SonyXperia" line="87">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:33:02.506794" level="INFO">${start_time} = 2025-09-18 09:33:02</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:33:02.506531" elapsed="0.000305"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:33:02.507445" level="INFO">${start_time} = 2025-09-18 09:33:02</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:33:02.507009" elapsed="0.000525"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:02.506080" elapsed="0.001565"/>
+</kw>
+<kw name="Launch Youtube Application" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>udid=${UDID}</arg>
+<arg>platformVersion=${PLATFORM_VERSION}</arg>
+<arg>appPackage=${Youtube_AppPackage}</arg>
+<arg>appActivity=${Youtube_AppActivity}</arg>
+<arg>automationName=UiAutomator2</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:33:02.508326" elapsed="6.781976"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:12.291086" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:09.290624" elapsed="3.000604"/>
+</kw>
+<doc>Launch Android Settings app using AppiumLibrary</doc>
+<status status="PASS" start="2025-09-18T09:33:02.507911" elapsed="9.783425"/>
+</kw>
+<kw name="Navigate To settings" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:12.462458" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]</msg>
+<arg>${Youtube_Allow}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.292229" elapsed="0.170360"/>
+</kw>
+<msg time="2025-09-18T09:33:12.462768" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Youtube_Allow}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.292008" elapsed="0.170798"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:12.467728" level="INFO">Clicking element '//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]'.</msg>
+<msg time="2025-09-18T09:33:12.546113" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]</msg>
+<arg>${Youtube_Allow}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.463862" elapsed="0.082364"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLICKED ON ALLOW</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.546476" elapsed="0.000205"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Allow}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED ON ALLOW</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.463620" elapsed="0.083131"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Allow}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED ON ALLOW</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T CLICKED ON ALLOW</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.463070" elapsed="0.083749"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:17.547392" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:12.547013" elapsed="5.000597"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:17.697142" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="Account"]</msg>
+<arg>${Youtube_Profile}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:17.548412" elapsed="0.148930"/>
+</kw>
+<msg time="2025-09-18T09:33:17.697628" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Youtube_Profile}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:17.548005" elapsed="0.149694"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:17.705590" level="INFO">Clicking element '//android.widget.ImageView[@content-desc="Account"]'.</msg>
+<msg time="2025-09-18T09:33:18.370133" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="Account"]</msg>
+<arg>${Youtube_Profile}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:17.699298" elapsed="0.671009"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO ACCOUNT</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:18.370704" elapsed="0.000335"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Profile}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO ACCOUNT</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:17.698964" elapsed="0.672204"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Profile}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO ACCOUNT</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO ACCOUNT</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:17.698139" elapsed="0.673182"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:23.372151" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:18.371653" elapsed="5.000720"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:23.532045" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.youtube:id/title" and @text="Settings"]</msg>
+<arg>${Youtube_Settings}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.373235" elapsed="0.159044"/>
+</kw>
+<msg time="2025-09-18T09:33:23.532631" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Youtube_Settings}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.372772" elapsed="0.159952"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:23.543075" level="INFO">Clicking element '//android.widget.TextView[@resource-id="com.google.android.youtube:id/title" and @text="Settings"]'.</msg>
+<msg time="2025-09-18T09:33:23.690544" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.youtube:id/title" and @text="Settings"]</msg>
+<arg>${Youtube_Settings}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.534427" elapsed="0.156353"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO SETTINGS</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.691348" elapsed="0.000468"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Settings}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO SETTINGS</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.534033" elapsed="0.157987"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_Settings}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO SETTINGS</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T</arg>
+<arg>NAVIGATED TO SETTINGS</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.533258" elapsed="0.158973"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:26.693376" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:23.692728" elapsed="3.000935"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:12.291611" elapsed="14.402271"/>
+</kw>
+<kw name="Change Appearance to dark theme" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:26.913432" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="General"]</msg>
+<arg>${youtube_General}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:26.695578" elapsed="0.218027"/>
+</kw>
+<msg time="2025-09-18T09:33:26.913860" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${youtube_General}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:26.695170" elapsed="0.218750"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:26.923656" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="General"]'.</msg>
+<msg time="2025-09-18T09:33:27.278923" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="General"]</msg>
+<arg>${youtube_General}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:26.915499" elapsed="0.363597"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO GENERAL</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:27.279493" elapsed="0.000331"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${youtube_General}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO GENERAL</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:26.914992" elapsed="0.364960"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${youtube_General}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO GENERAL</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO GENERAL</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:26.914277" elapsed="0.365798"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:32.280905" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:27.280394" elapsed="5.000787"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:32.541766" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]</msg>
+<arg>${Youtube_apperance}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.282124" elapsed="0.259813"/>
+</kw>
+<msg time="2025-09-18T09:33:32.542186" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.281620" elapsed="0.260644"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:32.551084" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]'.</msg>
+<msg time="2025-09-18T09:33:32.859593" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]</msg>
+<arg>${Youtube_apperance}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.543786" elapsed="0.315978"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO APPEARANCE</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.860161" elapsed="0.000327"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO APPEARANCE</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.543404" elapsed="0.317214"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO APPEARANCE</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO APPEARANCE</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.542649" elapsed="0.318121"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:35.861630" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:32.861151" elapsed="3.000735"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:36.014764" level="INFO">xpath criteria: //android.widget.CheckedTextView[@resource-id="android:id/text1" and @text="Dark theme"]</msg>
+<arg>${Darktheme}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:35.863719" elapsed="0.151181"/>
+</kw>
+<msg time="2025-09-18T09:33:36.015088" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Darktheme}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:35.862794" elapsed="0.152340"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:36.021220" level="INFO">Clicking element '//android.widget.CheckedTextView[@resource-id="android:id/text1" and @text="Dark theme"]'.</msg>
+<msg time="2025-09-18T09:33:36.982404" level="INFO">xpath criteria: //android.widget.CheckedTextView[@resource-id="android:id/text1" and @text="Dark theme"]</msg>
+<arg>${Darktheme}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:36.016204" elapsed="0.966370"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLICKRD ON DARKTHEME</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:36.982975" elapsed="0.000333"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Darktheme}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKRD ON DARKTHEME</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:36.015953" elapsed="0.967484"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Darktheme}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKRD ON DARKTHEME</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T CLICKED ON DARKTHEME</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:36.015408" elapsed="0.968153"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:39.984341" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:36.983855" elapsed="3.000755"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:26.694402" elapsed="13.290430"/>
+</kw>
+<kw name="validate Appearance changed to dark theme" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:40.211188" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]</msg>
+<arg>${Youtube_apperance}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:39.986662" elapsed="0.224713"/>
+</kw>
+<msg time="2025-09-18T09:33:40.211637" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:39.986194" elapsed="0.225504"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:40.221302" level="INFO">Clicking element '//android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]'.</msg>
+<msg time="2025-09-18T09:33:40.467133" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="android:id/title" and @text="Appearance"]</msg>
+<arg>${Youtube_apperance}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:40.213215" elapsed="0.254159"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO APPEARANCE</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:40.467888" elapsed="0.000347"/>
+</kw>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO APPEARANCE</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:40.212803" elapsed="0.255563"/>
+</kw>
+<arg>'${status}'=='${True}'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.CLICK ELEMENT</arg>
+<arg>${Youtube_apperance}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO APPEARANCE</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATED TO APPEARANCE</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:40.212066" elapsed="0.256425"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:43.469228" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:40.468779" elapsed="3.000666"/>
+</kw>
+<kw name="Get Element Attribute" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:43.636541" level="INFO">Element '//android.widget.CheckedTextView[@resource-id="android:id/text1" and @text="Dark theme"]' attribute 'checked' value 'true' </msg>
+<msg time="2025-09-18T09:33:43.636725" level="INFO">xpath criteria: //android.widget.CheckedTextView[@resource-id="android:id/text1" and @text="Dark theme"]</msg>
+<msg time="2025-09-18T09:33:43.636953" level="INFO">${checked_status} = true</msg>
+<var>${checked_status}</var>
+<arg>${Darktheme_apperance}</arg>
+<arg>checked</arg>
+<doc>Get element attribute using given attribute: name, value,...</doc>
+<status status="PASS" start="2025-09-18T09:33:43.469830" elapsed="0.167185"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Dark theme is active</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.638264" elapsed="0.000333"/>
+</kw>
+<arg>'${checked_status}'=='true'</arg>
+<arg>Log To Console</arg>
+<arg>Dark theme is active</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>Dark theme is not applied properlytheme: ${theme}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.637535" elapsed="0.001203"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:39.985419" elapsed="3.653483"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:33:43.640472" level="INFO">${end_time} = 2025-09-18 09:33:43</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.640084" elapsed="0.000456"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:43.641266" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:33:43.640795" elapsed="0.000540"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:33:43.642029" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.641616" elapsed="0.000516"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:43.643094" level="FAIL">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:33:43.642724" elapsed="0.000449">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:33:43.642398" elapsed="0.000945">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:33:43.644416" level="FAIL">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:33:43.644098" elapsed="0.000369">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:33:43.643757" elapsed="0.000812">Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:33:43.639431" elapsed="0.005343">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:33:02.505301" elapsed="41.139562">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Validate_youtube_theme_change_to_darktheme_in_SonyXperia'.</status>
+</test>
+<test id="s1-t4" name="Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia" line="94">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:33:43.646465" level="INFO">${start_time} = 2025-09-18 09:33:43</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.646186" elapsed="0.000331"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:33:43.646982" level="INFO">${start_time} = 2025-09-18 09:33:43</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:33:43.646708" elapsed="0.000341"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:43.645790" elapsed="0.001348"/>
+</kw>
+<kw name="Launch Camera in Sony XPERIA" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>udid=${UDID}</arg>
+<arg>platformVersion=${PLATFORM_VERSION}</arg>
+<arg>appPackage=${CAMERA_APP_PACKAGE}</arg>
+<arg>appActivity=${CAMERA_APP_ACTIVITY}</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>noReset=true</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:33:43.647748" elapsed="6.143210"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:33:52.792004" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:49.791467" elapsed="3.000659"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:43.647349" elapsed="9.144870"/>
+</kw>
+<kw name="Capturing a photo" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:53.030609" level="INFO">xpath criteria: //android.widget.ImageButton[@content-desc="Shutter"]</msg>
+<arg>${CAMERA_BUTTON}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:33:52.792905" elapsed="0.237826"/>
+</kw>
+<msg time="2025-09-18T09:33:53.030915" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${CAMERA_BUTTON}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:33:52.792742" elapsed="0.238215"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:33:53.036829" level="INFO">Clicking element '//android.widget.ImageButton[@content-desc="Shutter"]'.</msg>
+<msg time="2025-09-18T09:33:53.220445" level="INFO">xpath criteria: //android.widget.ImageButton[@content-desc="Shutter"]</msg>
+<arg>${CAMERA_BUTTON}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:33:53.031876" elapsed="0.188798"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO CAMERA BUTTON</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:33:53.221018" elapsed="0.000227"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${CAMERA_BUTTON}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO CAMERA BUTTON</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:33:53.031658" elapsed="0.189661"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${CAMERA_BUTTON}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO CAMERA BUTTON</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO CAMERA BUTTON</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:33:53.031216" elapsed="0.190188"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:01.222039" level="INFO">Slept 8 seconds.</msg>
+<arg>8s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:33:53.221660" elapsed="8.000574"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:01.371184" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="A stack of recent photos"]</msg>
+<arg>${CAMERA_OPEN_PHOTO}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.222971" elapsed="0.148342"/>
+</kw>
+<msg time="2025-09-18T09:34:01.371471" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${CAMERA_OPEN_PHOTO}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.222598" elapsed="0.148909"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:01.376523" level="INFO">Clicking element '//android.widget.ImageView[@content-desc="A stack of recent photos"]'.</msg>
+<msg time="2025-09-18T09:34:01.553806" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="A stack of recent photos"]</msg>
+<arg>${CAMERA_OPEN_PHOTO}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.372373" elapsed="0.181531"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO OPEN PHOTO</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.554122" elapsed="0.000187"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${CAMERA_OPEN_PHOTO}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO OPEN PHOTO</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.372163" elapsed="0.182216"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${CAMERA_OPEN_PHOTO}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO OPEN PHOTO</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO OPEN PHOTO</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.371742" elapsed="0.182810"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:04.555157" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:01.554755" elapsed="3.000553"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:33:52.792426" elapsed="11.762999"/>
+</kw>
+<kw name="Validate Add photo to Favourites" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:05.250580" level="INFO">xpath criteria: //android.widget.Button[@content-desc="Favourite"]</msg>
+<arg>${CAMERA_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:04.556395" elapsed="0.694273"/>
+</kw>
+<msg time="2025-09-18T09:34:05.250776" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${CAMERA_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:04.556171" elapsed="0.694625"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:05.255970" level="INFO">Clicking element '//android.widget.Button[@content-desc="Favourite"]'.</msg>
+<msg time="2025-09-18T09:34:05.498259" level="INFO">xpath criteria: //android.widget.Button[@content-desc="Favourite"]</msg>
+<arg>${CAMERA_FAVOURITES}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:05.251539" elapsed="0.246832"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>ADDED TO CAMERA FAVOURITES</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:05.498628" elapsed="0.000213"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${CAMERA_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ADDED TO CAMERA FAVOURITES</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:05.251292" elapsed="0.247624"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${CAMERA_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ADDED TO CAMERA FAVOURITES</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T ADDED TO CAMERA FAVOURITES</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:05.250954" elapsed="0.248035"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:08.499451" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:05.499175" elapsed="3.000472"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:08.735285" level="INFO">xpath criteria: //android.widget.Button[@content-desc="All photos"]</msg>
+<arg>${GOOGLE_PHOTOS}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:08.500582" elapsed="0.234829"/>
+</kw>
+<msg time="2025-09-18T09:34:08.735585" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${GOOGLE_PHOTOS}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:08.500014" elapsed="0.235610"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:08.743898" level="INFO">Clicking element '//android.widget.Button[@content-desc="All photos"]'.</msg>
+<msg time="2025-09-18T09:34:09.009467" level="INFO">xpath criteria: //android.widget.Button[@content-desc="All photos"]</msg>
+<arg>${GOOGLE_PHOTOS}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:08.736550" elapsed="0.273056"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO GOOGLE PHOTOS</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:09.009882" elapsed="0.000225"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${GOOGLE_PHOTOS}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO GOOGLE PHOTOS</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:08.736320" elapsed="0.273867"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${GOOGLE_PHOTOS}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO GOOGLE PHOTOS</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO GOOGLE PHOTOS</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:08.735880" elapsed="0.274384"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:12.010808" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:09.010450" elapsed="3.000589"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:12.702670" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.google.android.apps.photos:id/tab_collections"]</msg>
+<arg>${CLICK_COLLECTIONS}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:12.012045" elapsed="0.690849"/>
+</kw>
+<msg time="2025-09-18T09:34:12.703241" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${CLICK_COLLECTIONS}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:12.011483" elapsed="0.691853"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:12.721397" level="INFO">Clicking element '//android.widget.Button[@resource-id="com.google.android.apps.photos:id/tab_collections"]'.</msg>
+<msg time="2025-09-18T09:34:13.080759" level="INFO">xpath criteria: //android.widget.Button[@resource-id="com.google.android.apps.photos:id/tab_collections"]</msg>
+<arg>${CLICK_COLLECTIONS}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:12.704722" elapsed="0.376193"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO COLLECTIONS</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:13.081295" elapsed="0.000295"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${CLICK_COLLECTIONS}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO COLLECTIONS</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:12.704380" elapsed="0.377322"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${CLICK_COLLECTIONS}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO COLLECTIONS</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO COLLECTIONS</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:12.703738" elapsed="0.378196"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:16.082621" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:13.082212" elapsed="3.000557"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:16.221215" level="INFO">xpath criteria: //androidx.compose.ui.platform.ComposeView[@resource-id="com.google.android.apps.photos:id/photos_collectionstab_grid_view"]/android.view.View/android.view.View/android.view.View[1]/android.view.View[1]/android.widget.Button</msg>
+<arg>${CLICK_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:16.083353" elapsed="0.137973"/>
+</kw>
+<msg time="2025-09-18T09:34:16.221472" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${CLICK_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:16.083032" elapsed="0.138469"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:16.224813" level="INFO">Clicking element '//androidx.compose.ui.platform.ComposeView[@resource-id="com.google.android.apps.photos:id/photos_collectionstab_grid_view"]/android.view.View/android.view.View/android.view.View[1]/android.view.View[1]/android.widget.Button'.</msg>
+<msg time="2025-09-18T09:34:17.715844" level="INFO">xpath criteria: //androidx.compose.ui.platform.ComposeView[@resource-id="com.google.android.apps.photos:id/photos_collectionstab_grid_view"]/android.view.View/android.view.View/android.view.View[1]/android.view.View[1]/android.widget.Button</msg>
+<arg>${CLICK_FAVOURITES}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:16.222198" elapsed="1.493751"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>NAVIGATED TO CAMERA FAVOURITES</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:17.716192" elapsed="0.000175"/>
+</kw>
+<arg>Click Element</arg>
+<arg>${CLICK_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO CAMERA FAVOURITES</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:16.222065" elapsed="1.494359"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>Click Element</arg>
+<arg>${CLICK_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>NAVIGATED TO CAMERA FAVOURITES</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T NAVIGATE TO CAMERA FAVOURITES</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:16.221719" elapsed="1.494750"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:20.717346" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:17.716588" elapsed="3.001010"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:20.937409" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.photos:id/title"]</msg>
+<arg>${VAL_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:20.718639" elapsed="0.218875"/>
+</kw>
+<msg time="2025-09-18T09:34:20.937658" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${VAL_FAVOURITES}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:20.718108" elapsed="0.219578"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:21.090084" level="INFO">Current page contains element '//android.widget.TextView[@resource-id="com.google.android.apps.photos:id/title"]'.</msg>
+<msg time="2025-09-18T09:34:21.090195" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.photos:id/title"]</msg>
+<arg>${VAL_FAVOURITES}</arg>
+<doc>Verifies that current page contains `locator` element.</doc>
+<status status="PASS" start="2025-09-18T09:34:20.938460" elapsed="0.151793"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>PHOTO ADDED TO FAVOURITES SUCCESSFULLY</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:21.090533" elapsed="0.000313"/>
+</kw>
+<arg>AppiumLibrary.Page Should Contain Element</arg>
+<arg>${VAL_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>PHOTO ADDED TO FAVOURITES SUCCESSFULLY</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:20.938281" elapsed="0.152658"/>
+</kw>
+<arg>'${status}' == 'True'</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Page Should Contain Element</arg>
+<arg>${VAL_FAVOURITES}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>PHOTO ADDED TO FAVOURITES SUCCESSFULLY</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T ADDED TO FAVOURITES</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:20.937909" elapsed="0.153104"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:24.091610" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:21.091240" elapsed="3.000577"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:34:04.555727" elapsed="19.536270"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:34:24.093795" level="INFO">${end_time} = 2025-09-18 09:34:24</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:34:24.093330" elapsed="0.000543"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:34:24.094672" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:34:24.094188" elapsed="0.000554"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:34:24.095496" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:34:24.095068" elapsed="0.000535"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:34:24.100560" level="FAIL">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:34:24.096288" elapsed="0.004742">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:34:24.095869" elapsed="0.005425">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:34:24.102742" level="FAIL">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:34:24.102247" elapsed="0.000606">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:34:24.101764" elapsed="0.001289">Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:34:24.092543" elapsed="0.010777">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:33:43.645214" elapsed="40.458215">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia'.</status>
+</test>
+<test id="s1-t5" name="verify_message_sent_to_contact_number_in_SonyXperia" line="101">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:34:24.106392" level="INFO">${start_time} = 2025-09-18 09:34:24</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:34:24.106124" elapsed="0.000315"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:34:24.106851" level="INFO">${start_time} = 2025-09-18 09:34:24</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:34:24.106618" elapsed="0.000286"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:34:24.105772" elapsed="0.001204"/>
+</kw>
+<kw name="Launch Message Application" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>udid=${UDID}</arg>
+<arg>platformVersion=${PLATFORM_VERSION}</arg>
+<arg>appPackage=${MESSAGES_APP_PACKAGE}</arg>
+<arg>appActivity=${MESSAGES_APP_ACTIVITY}</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>noReset=true</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:34:24.107418" elapsed="5.911653"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:33.019616" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:30.019296" elapsed="3.000527"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:34:24.107146" elapsed="8.912870"/>
+</kw>
+<kw name="Send a message to number" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:33.215720" level="INFO">xpath criteria: //android.widget.Button[@content-desc="Search messages"]</msg>
+<arg>${MESSAGES_START_CHAT}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.021727" elapsed="0.194110"/>
+</kw>
+<msg time="2025-09-18T09:34:33.215997" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_START_CHAT}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.021383" elapsed="0.194652"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:33.220892" level="INFO">Clicking element '//android.widget.Button[@content-desc="Search messages"]'.</msg>
+<msg time="2025-09-18T09:34:33.351140" level="INFO">xpath criteria: //android.widget.Button[@content-desc="Search messages"]</msg>
+<arg>${MESSAGES_START_CHAT}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.216768" elapsed="0.134494"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLICKED START CHAT</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.351540" elapsed="0.000231"/>
+</kw>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_START_CHAT}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED START CHAT</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.216600" elapsed="0.135253"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_START_CHAT}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED START CHAT</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T CLICK START CHAT</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.216270" elapsed="0.135660"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:36.352472" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:33.352131" elapsed="3.000511"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:36.454659" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"]</msg>
+<arg>${MESSAGES_ENTER_NUMBER}</arg>
+<arg>40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:36.353280" elapsed="0.101484"/>
+</kw>
+<msg time="2025-09-18T09:34:36.454903" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_ENTER_NUMBER}</arg>
+<arg>40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:36.352951" elapsed="0.101982"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:39.455992" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:36.455681" elapsed="3.000489"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:39.462197" level="INFO">Typing text 'sudha' into text field '//android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"]'</msg>
+<msg time="2025-09-18T09:34:40.250530" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/zero_state_search_box_auto_complete"]</msg>
+<arg>${MESSAGES_ENTER_NUMBER}</arg>
+<arg>sudha</arg>
+<doc>Types the given `text` into text field identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:39.456506" elapsed="0.794207"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>ENTERED CONTACT NAME</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:40.251119" elapsed="0.000283"/>
+</kw>
+<arg>Sleep</arg>
+<arg>3s</arg>
+<arg>AND</arg>
+<arg>Input Text</arg>
+<arg>${MESSAGES_ENTER_NUMBER}</arg>
+<arg>sudha</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENTERED CONTACT NAME</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:36.455521" elapsed="3.795988"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>Sleep</arg>
+<arg>3s</arg>
+<arg>AND</arg>
+<arg>Input Text</arg>
+<arg>${MESSAGES_ENTER_NUMBER}</arg>
+<arg>sudha</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENTERED CONTACT NAME</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:36.455228" elapsed="3.796440"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:43.253042" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:40.251940" elapsed="3.001364"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>66</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:34:43.253773" elapsed="0.123902"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:47.378744" level="INFO">Slept 4 seconds.</msg>
+<arg>4s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:43.378144" elapsed="4.000818"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:47.555061" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_name"]</msg>
+<arg>${MESSAGES_CLICK_CONTACT}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.379779" elapsed="0.175409"/>
+</kw>
+<msg time="2025-09-18T09:34:47.555367" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_CLICK_CONTACT}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.379372" elapsed="0.176035"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:47.560740" level="INFO">Clicking element '//android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_name"]'.</msg>
+<msg time="2025-09-18T09:34:47.754975" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_name"]</msg>
+<arg>${MESSAGES_CLICK_CONTACT}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.556296" elapsed="0.198783"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLICKED CONTACT FROM LIST</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.755307" elapsed="0.000178"/>
+</kw>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_CLICK_CONTACT}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED CONTACT FROM LIST</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.556070" elapsed="0.199472"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_CLICK_CONTACT}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED CONTACT FROM LIST</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T CLICK CONTACT FROM LIST</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.555680" elapsed="0.199915"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:50.756088" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:47.755746" elapsed="3.000571"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:50.970659" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/compose_message_text"]</msg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:50.757307" elapsed="0.213482"/>
+</kw>
+<msg time="2025-09-18T09:34:50.970971" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:50.756758" elapsed="0.214254"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:50.976502" level="INFO">Clicking element '//android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/compose_message_text"]'.</msg>
+<msg time="2025-09-18T09:34:52.218971" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/compose_message_text"]</msg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:50.971920" elapsed="1.247170"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:52.223394" level="INFO">Typing text 'Hello have a good day' into text field '//android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/compose_message_text"]'</msg>
+<msg time="2025-09-18T09:34:53.138531" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.apps.messaging:id/compose_message_text"]</msg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>Hello have a good day</arg>
+<doc>Types the given `text` into text field identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:52.219415" elapsed="0.919285"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>ENTERED MESSAGE: Hello have a good day</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:53.139096" elapsed="0.000332"/>
+</kw>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>AND</arg>
+<arg>AppiumLibrary.Input Text</arg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>Hello have a good day</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENTERED MESSAGE: Hello have a good day</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:50.971684" elapsed="2.167874"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>AND</arg>
+<arg>AppiumLibrary.Input Text</arg>
+<arg>${MESSAGES_CLICK_MESSAGE}</arg>
+<arg>Hello have a good day</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>ENTERED MESSAGE: Hello have a good day</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T ENTER MESSAGE IN TEXT BOX</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:50.971294" elapsed="2.168562"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:56.140759" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:53.140287" elapsed="3.000633"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:34:33.020484" elapsed="23.120571"/>
+</kw>
+<kw name="Validating message sent to contact number" owner="KEYWORDS">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:34:57.142262" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:56.141910" elapsed="1.000496"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:57.335968" level="INFO">xpath criteria: //android.view.View[@resource-id="Compose:Draft:Send"]/android.widget.Button</msg>
+<arg>${MESSAGES_SEND_MESSAGE}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:34:57.142956" elapsed="0.193101"/>
+</kw>
+<msg time="2025-09-18T09:34:57.336171" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_SEND_MESSAGE}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:34:57.142670" elapsed="0.193531"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:34:57.340062" level="INFO">Clicking element '//android.view.View[@resource-id="Compose:Draft:Send"]/android.widget.Button'.</msg>
+<msg time="2025-09-18T09:34:58.385197" level="INFO">xpath criteria: //android.view.View[@resource-id="Compose:Draft:Send"]/android.widget.Button</msg>
+<arg>${MESSAGES_SEND_MESSAGE}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:34:57.336973" elapsed="1.048310"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CLICKED SEND MESSAGE</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:34:58.385472" elapsed="0.000150"/>
+</kw>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_SEND_MESSAGE}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED SEND MESSAGE</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:34:57.336832" elapsed="1.048838"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Click Element</arg>
+<arg>${MESSAGES_SEND_MESSAGE}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>CLICKED SEND MESSAGE</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>COULDN'T CLICK SEND MESSAGE</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:34:57.336608" elapsed="1.049106"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:01.386142" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:34:58.385857" elapsed="3.000395"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Going back - attempt ${index + 1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:01.386735" elapsed="0.000892"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:01.387772" elapsed="0.085734"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:02.474314" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:01.473849" elapsed="1.000651"/>
+</kw>
+<var name="${index}">0</var>
+<status status="PASS" start="2025-09-18T09:35:01.386605" elapsed="1.087993"/>
+</iter>
+<iter>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Going back - attempt ${index + 1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:02.475123" elapsed="0.002341"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:02.477828" elapsed="0.693208"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:04.171879" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:03.171416" elapsed="1.000614"/>
+</kw>
+<var name="${index}">1</var>
+<status status="PASS" start="2025-09-18T09:35:02.474885" elapsed="1.697211"/>
+</iter>
+<iter>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Going back - attempt ${index + 1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:04.172459" elapsed="0.001486"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:04.174220" elapsed="0.077088"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:05.251912" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:04.251559" elapsed="1.000470"/>
+</kw>
+<var name="${index}">2</var>
+<status status="PASS" start="2025-09-18T09:35:04.172286" elapsed="1.079827"/>
+</iter>
+<iter>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Going back - attempt ${index + 1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:05.252797" elapsed="0.001097"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:05.254068" elapsed="0.060871"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:06.315594" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:05.315152" elapsed="1.000719"/>
+</kw>
+<var name="${index}">3</var>
+<status status="PASS" start="2025-09-18T09:35:05.252451" elapsed="1.063585"/>
+</iter>
+<iter>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Going back - attempt ${index + 1}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:06.316850" elapsed="0.004605"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:06.321938" elapsed="0.057428"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:07.380057" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:06.379656" elapsed="1.000514"/>
+</kw>
+<var name="${index}">4</var>
+<status status="PASS" start="2025-09-18T09:35:06.316456" elapsed="1.063767"/>
+</iter>
+<var>${index}</var>
+<value>5</value>
+<status status="PASS" start="2025-09-18T09:35:01.386365" elapsed="5.993894"/>
+</for>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:07.619937" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_timestamp" and @text="Now"]</msg>
+<arg>${MESSAGES_INBOX}</arg>
+<arg>timeout=40s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.380723" elapsed="0.239297"/>
+</kw>
+<msg time="2025-09-18T09:35:07.620126" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>AppiumLibrary.Wait Until Element Is Visible</arg>
+<arg>${MESSAGES_INBOX}</arg>
+<arg>timeout=40s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.380526" elapsed="0.239621"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:07.709495" level="INFO">Current page contains element '//android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_timestamp" and @text="Now"]'.</msg>
+<msg time="2025-09-18T09:35:07.709652" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.apps.messaging:id/conversation_timestamp" and @text="Now"]</msg>
+<arg>${MESSAGES_INBOX}</arg>
+<doc>Verifies that current page contains `locator` element.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.620625" elapsed="0.089120"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>MESSAGE IS VISIBLE IN INBOX</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.709997" elapsed="0.000229"/>
+</kw>
+<arg>AppiumLibrary.Page Should Contain Element</arg>
+<arg>${MESSAGES_INBOX}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>MESSAGE IS VISIBLE IN INBOX</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.620504" elapsed="0.089812"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>AppiumLibrary.Page Should Contain Element</arg>
+<arg>${MESSAGES_INBOX}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>MESSAGE IS VISIBLE IN INBOX</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>MESSAGE NOT FOUND IN INBOX</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.620304" elapsed="0.090093"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:10.710954" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:07.710614" elapsed="3.000589"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:34:56.141446" elapsed="14.569989"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:35:10.713670" level="INFO">${end_time} = 2025-09-18 09:35:10</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:35:10.713108" elapsed="0.000660"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:10.714736" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:35:10.714136" elapsed="0.000695"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:35:10.716568" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:35:10.715237" elapsed="0.001529"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:10.718201" level="FAIL">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:35:10.717696" elapsed="0.000619">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:35:10.717220" elapsed="0.001317">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:10.719817" level="FAIL">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:35:10.719410" elapsed="0.000476">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:35:10.718970" elapsed="0.001068">Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:35:10.712143" elapsed="0.008209">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:34:24.105306" elapsed="46.615179">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'verify_message_sent_to_contact_number_in_SonyXperia'.</status>
+</test>
+<test id="s1-t6" name="verify_call_to_contact_number_in_SonyXperia" line="109">
+<kw name="Test Level Setup" type="SETUP">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:35:10.722839" level="INFO">${start_time} = 2025-09-18 09:35:10</msg>
+<var>${start_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:35:10.722435" elapsed="0.000472"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:35:10.723619" level="INFO">${start_time} = 2025-09-18 09:35:10</msg>
+<arg>${start_time}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:35:10.723190" elapsed="0.000538"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:35:10.721826" elapsed="0.002028"/>
+</kw>
+<kw name="Launch Contacts Application" owner="KEYWORDS">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=${PLATFORM_NAME}</arg>
+<arg>deviceName=${DEVICE_NAME}</arg>
+<arg>udid=${UDID}</arg>
+<arg>platformVersion=${PLATFORM_VERSION}</arg>
+<arg>appPackage=${PHONE_APP_PACKAGE}</arg>
+<arg>appActivity=${PHONE_APP_ACTIVITY}</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>noReset=true</arg>
+<doc>Opens a new application to given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.1/cli/args/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | no     | alias             |
+| strict_ssl          | No     | allows you to send commands to an invalid certificate host like a self-signed one. |</doc>
+<status status="PASS" start="2025-09-18T09:35:10.724467" elapsed="6.335106"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:20.060824" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:17.060181" elapsed="3.000956"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:35:10.724086" elapsed="9.337264"/>
+</kw>
+<kw name="Calling to a contact" owner="KEYWORDS">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:20.803383" level="INFO">xpath criteria: //android.widget.FrameLayout[@resource-id="com.google.android.dialer:id/open_search_bar_text_view_container"]</msg>
+<arg>${PHONE_CALL_SEARCH}</arg>
+<arg>10s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.063056" elapsed="0.740440"/>
+</kw>
+<msg time="2025-09-18T09:35:20.803646" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${PHONE_CALL_SEARCH}</arg>
+<arg>10s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.062661" elapsed="0.741017"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>PHONE_CALL_SEARCH element is visible</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.804370" elapsed="0.000164"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:20.809041" level="INFO">Clicking element '//android.widget.FrameLayout[@resource-id="com.google.android.dialer:id/open_search_bar_text_view_container"]'.</msg>
+<msg time="2025-09-18T09:35:22.123742" level="INFO">xpath criteria: //android.widget.FrameLayout[@resource-id="com.google.android.dialer:id/open_search_bar_text_view_container"]</msg>
+<arg>${PHONE_CALL_SEARCH}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.804690" elapsed="1.319287"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:22.137056" level="INFO">Typing text 'Sudha' into text field '//android.widget.EditText[@resource-id="com.google.android.dialer:id/open_search_view_edit_text"]'</msg>
+<msg time="2025-09-18T09:35:22.292068" level="INFO">xpath criteria: //android.widget.EditText[@resource-id="com.google.android.dialer:id/open_search_view_edit_text"]</msg>
+<arg>${PHONE_ENTER_TEXT}</arg>
+<arg>Sudha</arg>
+<doc>Types the given `text` into text field identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:35:22.124535" elapsed="0.167740"/>
+</kw>
+<arg>Log To Console</arg>
+<arg>PHONE_CALL_SEARCH element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_CALL_SEARCH}</arg>
+<arg>AND</arg>
+<arg>Input Text</arg>
+<arg>${PHONE_ENTER_TEXT}</arg>
+<arg>Sudha</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.804192" elapsed="1.488254"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>Log To Console</arg>
+<arg>PHONE_CALL_SEARCH element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_CALL_SEARCH}</arg>
+<arg>AND</arg>
+<arg>Input Text</arg>
+<arg>${PHONE_ENTER_TEXT}</arg>
+<arg>Sudha</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>PHONE_CALL_SEARCH element is NOT visible</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:35:20.803897" elapsed="1.488673"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:23.050605" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="Call"]</msg>
+<arg>${PHONE_CALL_TO_CONTACT}</arg>
+<arg>10s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:35:22.293341" elapsed="0.757488"/>
+</kw>
+<msg time="2025-09-18T09:35:23.051092" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${PHONE_CALL_TO_CONTACT}</arg>
+<arg>10s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:35:22.292960" elapsed="0.758194"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>PHONE_CALL_TO_CONTACT element is visible</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:23.052481" elapsed="0.000291"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:23.060510" level="INFO">Clicking element '//android.widget.ImageView[@content-desc="Call"]'.</msg>
+<msg time="2025-09-18T09:35:23.190289" level="INFO">xpath criteria: //android.widget.ImageView[@content-desc="Call"]</msg>
+<arg>${PHONE_CALL_TO_CONTACT}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:35:23.053092" elapsed="0.137370"/>
+</kw>
+<arg>Log To Console</arg>
+<arg>PHONE_CALL_TO_CONTACT element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_CALL_TO_CONTACT}</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:35:23.052132" elapsed="0.138476"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>Log To Console</arg>
+<arg>PHONE_CALL_TO_CONTACT element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_CALL_TO_CONTACT}</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>PHONE_CALL_TO_CONTACT element is NOT visible</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:35:23.051544" elapsed="0.139225"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:33.191620" level="INFO">Slept 10 seconds.</msg>
+<arg>10s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:23.191116" elapsed="10.000720"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:33.885815" level="INFO">xpath criteria: //android.widget.Button</msg>
+<arg>${PHONE_END_CALL}</arg>
+<arg>30s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.192962" elapsed="0.692957"/>
+</kw>
+<msg time="2025-09-18T09:35:33.886043" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${PHONE_END_CALL}</arg>
+<arg>30s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.192318" elapsed="0.693750"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>PHONE_END_CALL element is visible</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.886623" elapsed="0.000143"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:33.890176" level="INFO">Clicking element '//android.widget.Button'.</msg>
+<msg time="2025-09-18T09:35:36.072778" level="INFO">xpath criteria: //android.widget.Button</msg>
+<arg>${PHONE_END_CALL}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.886946" elapsed="2.185954"/>
+</kw>
+<arg>Log To Console</arg>
+<arg>PHONE_END_CALL element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_END_CALL}</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.886489" elapsed="2.186644"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>Log To Console</arg>
+<arg>PHONE_END_CALL element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_END_CALL}</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>PHONE_END_CALL element is NOT visible</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:35:33.886251" elapsed="2.186958"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:35:20.061833" elapsed="16.011471"/>
+</kw>
+<kw name="validate call initiated to contact number" owner="KEYWORDS">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:37.074147" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:36.073836" elapsed="1.000517"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>4</arg>
+<doc>Sends a press of keycode to the device.</doc>
+<status status="PASS" start="2025-09-18T09:35:37.074695" elapsed="0.069910"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-09-18T09:35:38.145529" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-09-18T09:35:37.145037" elapsed="1.000702"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:38.471096" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.dialer:id/secondary_text" and @text="Mobile • Just now"]</msg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<arg>10s</arg>
+<doc>Waits until element specified with `locator` is visible.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.146526" elapsed="0.324709"/>
+</kw>
+<msg time="2025-09-18T09:35:38.471426" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<arg>10s</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.146127" elapsed="0.325344"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Run Keywords" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:38.714940" level="INFO">Current page contains element '//android.widget.TextView[@resource-id="com.google.android.dialer:id/secondary_text" and @text="Mobile • Just now"]'.</msg>
+<msg time="2025-09-18T09:35:38.715057" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.dialer:id/secondary_text" and @text="Mobile • Just now"]</msg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<doc>Verifies that current page contains `locator` element.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.472321" elapsed="0.242792"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>PHONE_VERIFY_CALL element is visible</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.715540" elapsed="0.000769"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2025-09-18T09:35:38.720480" level="INFO">Clicking element '//android.widget.TextView[@resource-id="com.google.android.dialer:id/secondary_text" and @text="Mobile • Just now"]'.</msg>
+<msg time="2025-09-18T09:35:39.027102" level="INFO">xpath criteria: //android.widget.TextView[@resource-id="com.google.android.dialer:id/secondary_text" and @text="Mobile • Just now"]</msg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<doc>Click element identified by `locator`.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.716564" elapsed="0.310769"/>
+</kw>
+<arg>Page Should Contain Element</arg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>PHONE_VERIFY_CALL element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.472139" elapsed="0.555380"/>
+</kw>
+<arg>${status}</arg>
+<arg>Run Keywords</arg>
+<arg>Page Should Contain Element</arg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<arg>AND</arg>
+<arg>Log To Console</arg>
+<arg>PHONE_VERIFY_CALL element is visible</arg>
+<arg>AND</arg>
+<arg>Click Element</arg>
+<arg>${PHONE_VERIFY_CALL}</arg>
+<arg>ELSE</arg>
+<arg>Fail</arg>
+<arg>PHONE_VERIFY_CALL element is NOT visible</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-09-18T09:35:38.471748" elapsed="0.555965"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:35:36.073516" elapsed="2.954455"/>
+</kw>
+<kw name="Test Level Teardown" type="TEARDOWN">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-09-18T09:35:39.030402" level="INFO">${end_time} = 2025-09-18 09:35:39</msg>
+<var>${end_time}</var>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.029791" elapsed="0.000721"/>
+</kw>
+<kw name="Listconv" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:39.031612" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<var>${exdict}</var>
+<arg>${execution_id}</arg>
+<arg>${testcase}</arg>
+<status status="PASS" start="2025-09-18T09:35:39.030911" elapsed="0.000818"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2025-09-18T09:35:39.032859" level="INFO">${exdict} = {'Validate_Click_photo_from_camera_and_add_to_favourite_album_in_SonyXperia or Validate_youtube_theme_change_to_darktheme_in_SonyXperia or verify_call_to_contact_number_in_SonyXperia or verify_message...</msg>
+<arg>${exdict}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.032177" elapsed="0.000881"/>
+</kw>
+<kw name="Run Keyword If Test Passed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:39.034390" level="FAIL">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:35:39.034016" elapsed="0.000455">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Pass</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test passed.</doc>
+<status status="FAIL" start="2025-09-18T09:35:39.033492" elapsed="0.001131">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn">
+<kw name="Evaluate Time Result" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:39.035610" level="FAIL">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</msg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<status status="FAIL" start="2025-09-18T09:35:39.035250" elapsed="0.000439">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<arg>TeardownStatusTC.Evaluate_time_result</arg>
+<arg>${exdict}[${TEST NAME}]</arg>
+<arg>Fail</arg>
+<arg>${start_time}</arg>
+<arg>${end_time}</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="FAIL" start="2025-09-18T09:35:39.034916" elapsed="0.000925">Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:35:39.028709" elapsed="0.007546">Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</kw>
+<status status="FAIL" start="2025-09-18T09:35:10.721027" elapsed="28.315359">Teardown failed:
+Several failures occurred:
+
+1) Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.
+
+2) Dictionary '${exdict}' has no key 'verify_call_to_contact_number_in_SonyXperia'.</status>
+</test>
+<kw name="Suite level teardown" type="TEARDOWN">
+<kw name="DUMP LOGCAT" owner="KEYWORDS">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Dumping Logcat in</arg>
+<arg>${filename}.txt</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.039353" elapsed="0.000425"/>
+</kw>
+<kw name="Log Cat Dump" owner="Log_collect">
+<msg time="2025-09-18T09:35:39.041191" level="INFO">/home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/Logs/SONY_XPERIA_logcat20250918-093539.txt</msg>
+<msg time="2025-09-18T09:35:39.041503" level="INFO">${file} = /home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/Logs/SONY_XPERIA_logcat20250918-093539.txt</msg>
+<var>${file}</var>
+<arg>${filename}</arg>
+<arg>${serial}</arg>
+<status status="PASS" start="2025-09-18T09:35:39.040038" elapsed="0.001567"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-18T09:35:39.042528" level="INFO">/home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/Logs/SONY_XPERIA_logcat20250918-093539.txt</msg>
+<arg>${file}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.042053" elapsed="0.000664"/>
+</kw>
+<return>
+<value>${file}</value>
+<status status="PASS" start="2025-09-18T09:35:39.042933" elapsed="0.000190"/>
+</return>
+<msg time="2025-09-18T09:35:39.043649" level="INFO">${File_name} = /home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/Logs/SONY_XPERIA_logcat20250918-093539.txt</msg>
+<var>${File_name}</var>
+<arg>${filename}</arg>
+<arg>${serial}</arg>
+<status status="PASS" start="2025-09-18T09:35:39.038195" elapsed="0.005567"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>LogCat file Name: ${File_name}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.044211" elapsed="0.001118"/>
+</kw>
+<kw name="Run Keyword If All Tests Passed" owner="BuiltIn">
+<arg>TeardownStatusTC.Status</arg>
+<arg>${trigger_id}</arg>
+<arg>${agent_id}</arg>
+<arg>Completed</arg>
+<arg>Pass</arg>
+<doc>Runs the given keyword with the given arguments, if all tests passed.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.045907" elapsed="0.000390"/>
+</kw>
+<kw name="Run Keyword If Any Tests Failed" owner="BuiltIn">
+<kw name="Status" owner="TeardownStatusTC">
+<msg time="2025-09-18T09:35:39.272617" level="INFO">JS, {'result': 'Fail'}
+http://43.205.56.231:5000/update_data_dashboard?key={"trigger_id": "644918", "agent_id": "agentXPERIA"}&amp;attribute={"result": "Fail"}
+JS, {'status': 'Completed'}
+http://43.205.56.231:5000/update_data_dashboard?key={"trigger_id": "644918", "agent_id": "agentXPERIA"}&amp;attribute={"status": "Completed"}</msg>
+<arg>${trigger_id}</arg>
+<arg>${agent_id}</arg>
+<arg>Completed</arg>
+<arg>Fail</arg>
+<status status="PASS" start="2025-09-18T09:35:39.047229" elapsed="0.225498"/>
+</kw>
+<arg>TeardownStatusTC.Status</arg>
+<arg>${trigger_id}</arg>
+<arg>${agent_id}</arg>
+<arg>Completed</arg>
+<arg>Fail</arg>
+<doc>Runs the given keyword with the given arguments, if one or more tests failed.</doc>
+<status status="PASS" start="2025-09-18T09:35:39.046716" elapsed="0.226091"/>
+</kw>
+<status status="PASS" start="2025-09-18T09:35:39.037674" elapsed="0.235210"/>
+</kw>
+<status status="FAIL" start="2025-09-18T09:31:34.850563" elapsed="244.422357"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="6" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="SONY XPERIA" id="s1" pass="0" fail="6" skip="0">SONY XPERIA</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-09-18T09:31:35.147262" level="WARN">Error in file '/home/user/Documents/agentXPERIA/workspace/SONY_XPERIA/Lib/ROBOT/KEYWORDS.robot' on line 45: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>
